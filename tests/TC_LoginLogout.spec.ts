@@ -6,7 +6,7 @@
 
 import {test, devices} from '@playwright/test';
 
-test.use(devices['Pixel 5']); // Set device Emulation
+test.use(devices['Pixel 5']);                   // Set device Emulation or set emulator
 
 test('Login Logout', async({page}) => {
     await page.goto('https://ctcorphyd.com/SureshIT/login.php');
@@ -22,7 +22,7 @@ test('Login Logout', async({page}) => {
     console.log("Login Completed");
     await page.waitForTimeout(3000);
 
-    await page.getByText("Logout").click();
+    await page.getByText("Logout").tap();
     console.log("Logout Completed");
     await page.waitForTimeout(3000);
 });
